@@ -39,4 +39,8 @@ There are currently two APIs for building against Lightrail.
 Both APIs are simplistic enough to start sending and receiving messages in as few as 7 lines of code.
 
 ### Detailed usage
-[[Instances & Terminals|Instances and Terminals]]
+[[Instances and Terminals]]
+[[Publish and Subscribe]]
+[[Request and Response]]
+[[Delivery Content and Application Integration]]
+[[Security]]
