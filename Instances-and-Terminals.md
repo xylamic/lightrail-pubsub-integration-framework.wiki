@@ -1,27 +1,7 @@
 ## Lightrail Instances
 Before any messages can be delivered to or from an application, the application must first get an instance of the Lightrail. The name of the instance should be meaningful to your application and the description provides more detail about what this instance will be used for. 
 
-Example Code [Language: C#]
-```C#
-// include Xylasoft.LightrailNet.dll
-
-using Xylasoft;
-
-// create the Lightrail instance
-LightrailClient client = new LightrailClient("Name", "Description");
-
-// setup any callbacks for subscription/response
-
-// start the Lightrail so it can receive messages and send messages
-client.StartDeliveries();
-
-// send and receive deliveries
-
-// when you are closing your application, stop the client
-client.StopDeliveries();
-```
-
-Example Code [Language: C++]
+_Example C++_
 ```C++
 // include Lightrail[D].lib
 
@@ -47,6 +27,26 @@ client->StopDeliveries();
 delete client;
 ```
 
+_Example C#_
+```C#
+// include Xylasoft.LightrailNet.dll
+
+using Xylasoft;
+
+// create the Lightrail instance
+LightrailClient client = new LightrailClient("Name", "Description");
+
+// setup any callbacks for subscription/response
+
+// start the Lightrail so it can receive messages and send messages
+client.StartDeliveries();
+
+// send and receive deliveries
+
+// when you are closing your application, stop the client
+client.StopDeliveries();
+```
+
 Once an instance has been established, event callbacks should be registered first. Setting up these event callbacks are discussed in the other sections (subscription/response). When deliveries are “started”, messages can be sent and received. When communication is finished within your application, the instance should be stopped.
 
 ## Terminals
@@ -56,13 +56,7 @@ The Terminal string, similar to a topic, is what allows other Terminals to bind.
 
 The Terminal string must always begin with a [ and has 'sections' that are separated by >. If a section is empty >> (arrows with nothing between), then it behaves as a wild card and the section does not need to match. The string can end with > or ], where > allows more sections to follow and ] does not. 
 
-Example Code [Language: C#]
-```C#
-client.RegisterTerminal(TerminalStandpoint.Publisher, "PubTerminal", "PubDesc", 
-    "[Global>Company>Region>Domain>App>Instance>Publish]");
-```
-
-Example Code [Language: C++]
+_Example C++_
 ```C++
 // create the terminal
 const ITerminal* terminal = Lightrail::NewTerminal(L"PubTerminal", L"PubDesc",
@@ -70,6 +64,12 @@ const ITerminal* terminal = Lightrail::NewTerminal(L"PubTerminal", L"PubDesc",
 
 // register the terminal
 client->RegisterTerminal(Standpoint::PUBLISHER, terminal);
+```
+
+_Example C#_
+```C#
+client.RegisterTerminal(TerminalStandpoint.Publisher, "PubTerminal", "PubDesc", 
+    "[Global>Company>Region>Domain>App>Instance>Publish]");
 ```
 
 Below are some examples of Terminal string and indications of which ones match.
