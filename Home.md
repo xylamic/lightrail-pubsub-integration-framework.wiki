@@ -37,3 +37,6 @@ There are currently two APIs for building against Lightrail.
 - C++ class interface: A high-performance object-oriented API that has the feel of a modern language.
 - .Net interface: An API for use with Microsoft .Net languages, such as C# and VB.Net. (4.0)
 Both APIs are simplistic enough to start sending and receiving messages in as few as 7 lines of code.
+
+### Detailed usage
+[[Instances & Terminals|Instances and Terminals]]
